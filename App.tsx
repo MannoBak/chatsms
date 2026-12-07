@@ -1,17 +1,34 @@
+import React from 'react';
+import { StatusBar, Text, StyleSheet, View } from 'react-native';
+import { ThemeProvider, useTheme } from './src/theme/themeContext';
+import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { Text } from 'react-native';
-import {
-  SafeAreaProvider,
 
-} from 'react-native-safe-area-context';
 
-import RootNavigation from './src/navigation/RootNavigation';
+function Home() {
+  const { name, colors } = useTheme();
+  return (
+    <SafeAreaView style={{}}>
+      <StatusBar />
+      <View >
+        <Text >Hello, World!</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
 
-function App() {
+
+
+export default function App() {
   return (
     <SafeAreaProvider>
-      <RootNavigation />
+      <ThemeProvider>
+        <Home />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
-export default App;
+
+
+
+

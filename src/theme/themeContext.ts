@@ -24,5 +24,11 @@ const value =  useMemo (
     [name,preference]
 )
 
+    return React.createElement(ThemeContext.Provider, { value }, children);
+}
 
+export function useTheme() : ThemeValue {
+    const uset = useContext(ThemeContext);
+    if(!uset){ throw new Error('useTheme must be used within a ThemeProvider');}
+    return uset;
 }
