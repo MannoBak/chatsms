@@ -1,4 +1,4 @@
-
+import React from 'react';
 import { NavigationContainer } from "@react-navigation/native"
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
 import  Contact  from '../screens/Contact'
@@ -8,8 +8,6 @@ import  Conversation  from '../screens/Conversation'
 const Tab = createBottomTabNavigator();
 
 export default function RootNavigation() {
-
-
     return (
         <NavigationContainer>
             <Tab.Navigator>

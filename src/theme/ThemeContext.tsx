@@ -46,5 +46,5 @@ export function useTheme(): ThemeValue {
 
 export function useStyles<T>(factory: (c: Colors) => T): T {
   const { colors } = useTheme();
-  return useMemo(() => factory(colors), [colors]);
+  return useMemo(() => factory(colors), [colors, factory]);
 }
