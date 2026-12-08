@@ -5,6 +5,7 @@ export type ThemeName = 'light' | 'dark';
 export const palettes = {
   light: {
     surface: '#f6f7f9',
+    onSurface: '#15181d',
     surfaceRaised: '#ffffff',
     surfaceSunken: '#eceef2',
     line: '#dde1e7',
@@ -20,6 +21,9 @@ export const palettes = {
     lan: '#0b7559',
     lanSoft: '#ddf3eb',
     warning: '#8a4b00',
+    accent: '#b4441a',
+    onWarning: '#ffffff',
+    onAccent: '#ffffff',
     warningSoft: '#e8ecf1',
     danger: '#b3261e',
     onDanger: '#ffffff',
@@ -29,6 +33,7 @@ export const palettes = {
   },
   dark: {
     surface: '#121417',
+    onSurface: '#eef1f5',
     surfaceRaised: '#1b1e23',
     surfaceSunken: '#0c0e10',
     line: '#2f343c',
@@ -45,9 +50,12 @@ export const palettes = {
     lanSoft: '#13302a',
     warning: '#f2b84b',
     warningSoft: '#22262d',
+    onWarning: '#2a1b00',
     danger: '#ff8a80',
     onDanger: '#2a0705',
     focus: '#8aa6f5',
+    accent: '#b4441a',
+    onAccent: '#ffffff',
     scrim: 'rgba(0, 0, 0, 0.64)',
     shadow: '#000000',
   },

@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 import { radius, space, type as typeScale } from './src/theme/tokens';
 import { Txt } from './src/component/Txt';
+import { Button } from './src/component/Button';
 function Accueil() {
   const { name, colors } = useTheme();
   return (
@@ -17,18 +18,44 @@ function Accueil() {
       <Txt variant="body" tone="accent">
         Ceci est un texte avec le composant Txt, utilisant la couleur accentuée.
       </Txt>
-      <Txt variant="body" tone="danger">
-        Ceci est un texte avec le composant Txt, utilisant la couleur danger.
-      </Txt>
-      <Txt variant="body" tone="warning">
-        Ceci est un texte avec le composant Txt, utilisant la couleur warning.
-      </Txt>
-      <Txt variant="body" tone="onLaterie">
-        Ceci est un texte avec le composant Txt, utilisant la couleur onLaterite.
-      </Txt>
+      <Button title="Bouton primaire" onPress={() => { }} variant="primary" />
+      <Button title="Bouton secondaire" onPress={() => { }} variant="secondary" />
+      <Button title="Bouton fantôme" onPress={() => { }} variant="ghost" />
+      <Button title="Bouton danger" onPress={() => { }} variant="danger" />
+      <Button title="Bouton avertissement" onPress={() => { }} variant="warning" />
+      <View style={{ height: 1, backgroundColor: colors.line, width: '100%' }} />
       <Txt variant="body" tone="bluetooth">
         Ceci est un texte avec le composant Txt, utilisant la couleur bluetooth.
       </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+      <Txt variant="body" tone="onLaterie">
+        Ceci est un texte avec le composant Txt, utilisant la couleur onLaterite.
+      </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+      <Txt variant="body" tone="danger">
+        Ceci est un texte avec le composant Txt, utilisant la couleur danger.
+      </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+      <Txt variant="body" tone="warning">
+        Ceci est un texte avec le composant Txt, utilisant la couleur warning.
+      </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+      <Txt variant="body" tone="muted">
+        Ceci est un texte avec le composant Txt, utilisant la couleur muted.
+      </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+      <Txt variant="body" tone="ink">
+        Ceci est un texte avec le composant Txt, utilisant la couleur ink.
+      </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+      <Txt variant="body" tone="onLaterie">
+        Ceci est un texte avec le composant Txt, utilisant la couleur onLaterite.
+      </Txt>
+      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
+
+
+
+
       <Txt variant="body" tone="lan">
         Ceci est un texte avec le composant Txt, utilisant la couleur lan.
       </Txt>
