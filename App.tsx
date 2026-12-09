@@ -1,56 +1,31 @@
 import React from 'react';
-import { StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { ThemeProvider, useTheme } from './src/theme/themeContext';
-import { radius, space, type as typeScale } from './src/theme/tokens';
-import { Txt } from './src/component/Txt';
-function Accueil() {
+import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
+import { radius, space } from './src/theme/tokens';
+import { Icon, IconName } from './src/component/Icon';
+
+const ALL: IconName[] = [
+  'nearby', 'lan', 'offline', 'scan', 'send', 'attach', 'file', 'download',
+  'check', 'checks', 'clock', 'alert', 'retry', 'pause', 'play', 'close',
+  'user', 'chat', 'settings', 'lock', 'back', 'mic', 'search', 'plus',
+  'megaphone', 'route', 'qr', 'globe', 'shield', 'chevron',
+];
+
+function Galerie() {
   const { name, colors } = useTheme();
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.surface }]}>
+    <SafeAreaView style={[styles.flex, { backgroundColor: colors.surface }]}>
       <StatusBar barStyle={name === 'dark' ? 'light-content' : 'dark-content'} />
-      <View style={[styles.logo, { backgroundColor: colors.laterite }]} />
-      <Text style={[typeScale.display, { color: colors.ink }]}>Chatepo</Text>
-      <Text style={[typeScale.body, { color: colors.inkMuted }]}>
-        Messagerie hors-ligne · thème {name === 'dark' ? 'sombre' : 'clair'}
-      </Text>
-      <Txt variant="body" tone="accent">
-        Ceci est un texte avec le composant Txt, utilisant la couleur accentuée.
-      </Txt>
-      <Txt variant="body" tone="danger">
-        Ceci est un texte avec le composant Txt, utilisant la couleur danger.
-      </Txt>
-      <Txt variant="body" tone="warning">
-        Ceci est un texte avec le composant Txt, utilisant la couleur warning.
-      </Txt>
-      <Txt variant="body" tone="onLaterie">
-        Ceci est un texte avec le composant Txt, utilisant la couleur onLaterite.
-      </Txt>
-      <Txt variant="body" tone="bluetooth">
-        Ceci est un texte avec le composant Txt, utilisant la couleur bluetooth.
-      </Txt>
-      <Txt variant="body" tone="lan">
-        Ceci est un texte avec le composant Txt, utilisant la couleur lan.
-      </Txt>
-      <View style={{ height: 1, backgroundColor: colors.lineStrong, width: '100%' }} />
-      <Text style={[typeScale.body, { color: colors.inkMuted }]}>
-        Palette de couleurs :
-      </Text>
-      <View style={{ flexDirection: 'row', gap: space[2], marginTop: space[2] }}>
-        <View style={[styles.swatch, { backgroundColor: colors.laterite }]} />
-        <View style={[styles.swatch, { backgroundColor: colors.bluetooth }]} />
-        <View style={[styles.swatch, { backgroundColor: colors.lan }]} />
-        <View style={[styles.swatch, { backgroundColor: colors.warning }]} />
-        <View style={[styles.swatch, { backgroundColor: colors.danger }]} />
-      </View>
-      <Text style={[typeScale.body, { color: colors.inkMuted }]}>
-        Palette de couleurs (vue d'ensemble) :
-      </Text>
-      <View style={styles.swatches}>
-        {[colors.laterite, colors.bluetooth, colors.lan, colors.warning, colors.danger].map(c => (
-          <View key={c} style={[styles.swatch, { backgroundColor: c }]} />
+      <ScrollView contentContainerStyle={styles.grid}>
+        <Text style={[styles.title, { color: colors.ink }]}>{ALL.length} icônes</Text>
+        {ALL.map(n => (
+          <View key={n} style={[styles.cell, { backgroundColor: colors.surfaceRaised }]}>
+            <Icon name={n} size={28} color={n === 'nearby' ? colors.bluetooth : n === 'lan' ? colors.lan : colors.ink} />
+            <Text style={[styles.label, { color: colors.inkMuted }]}>{n}</Text>
+          </View>
         ))}
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -59,15 +34,16 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <Accueil />
+        <Galerie />
       </ThemeProvider>
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space[3], padding: space[5] },
-  logo: { width: 64, height: 64, borderRadius: radius.lg },
-  swatches: { flexDirection: 'row', gap: space[2], marginTop: space[4] },
-  swatch: { width: 40, height: 40, borderRadius: radius.pill },
+  flex: { flex: 1 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2], padding: space[4] },
+  title: { width: '100%', fontSize: 24, fontWeight: '700', marginBottom: space[2] },
+  cell: { width: 96, height: 80, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', gap: space[1] },
+  label: { fontSize: 12 },
 });

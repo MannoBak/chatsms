@@ -46,5 +46,6 @@ export function useTheme(): ThemeValue {
 
 export function useStyles<T>(factory: (c: Colors) => T): T {
   const { colors } = useTheme();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   return useMemo(() => factory(colors), [colors]);
 }

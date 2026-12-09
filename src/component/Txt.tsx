@@ -1,6 +1,6 @@
 import React from 'react';
-import { Text, View, TextProps, TextStyle } from 'react-native';
-import { useTheme } from '../theme/themeContext';
+import { Text, TextProps, TextStyle } from 'react-native';
+import { useTheme } from '../theme/ThemeContext';
 import { type as typeScale } from '../theme/tokens';
 
 
@@ -15,7 +15,7 @@ type Props = TextProps & { variant?: TextVariant, tone?: TexTone, center?: boole
 
 
 
-export function Txt({ variant = 'body', tone = 'ink', center, ...props }: Props) {
+export function Txt({ variant = 'body', tone = 'ink', center, style: styleProp, ...props }: Props) {
     const { colors } = useTheme();
 
     const color = {
@@ -39,8 +39,8 @@ export function Txt({ variant = 'body', tone = 'ink', center, ...props }: Props)
 
     return (
         <Text
-            {...style}
-            style={[style, style]}
+            {...props}
+            style={[style, styleProp]}
         />
     );
 }
