@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View, TextProps, TextStyle } from 'react-native';
-import { useTheme } from '../theme/ThemeContext';
+import { useTheme } from '../theme/themeContext';
 import { type as typeScale } from '../theme/tokens';
 
 

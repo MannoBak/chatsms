@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
+import { ThemeProvider, useTheme } from './src/theme/themeContext';
 import { radius, space, type as typeScale } from './src/theme/tokens';
 import { Txt } from './src/component/Txt';
 function Accueil() {
